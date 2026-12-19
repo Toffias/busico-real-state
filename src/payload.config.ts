@@ -10,6 +10,7 @@ import sharp from 'sharp';
 import { Media } from './payload/collections/media';
 import { Properties } from './payload/collections/properties';
 import { Users } from './payload/collections/users';
+import { emailAdapter } from './payload/email';
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -20,7 +21,17 @@ export default buildConfig({
     user: Users.slug,
     importMap: { baseDir: dirname },
     meta: { titleSuffix: ' · Busico Real Estate' },
+    components: {
+      afterNavLinks: ['/payload/views/two-factor-nav-link#TwoFactorNavLink'],
+      views: {
+        twoFactor: {
+          Component: '/payload/views/two-factor-view#TwoFactorView',
+          path: '/two-factor',
+        },
+      },
+    },
   },
+  email: emailAdapter(),
   i18n: { supportedLanguages: { es }, fallbackLanguage: 'es' },
   collections: [Properties, Media, Users],
   editor: lexicalEditor(),

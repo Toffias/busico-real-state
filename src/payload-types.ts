@@ -206,6 +206,28 @@ export interface Media {
 export interface User {
   id: number;
   name?: string | null;
+  /**
+   * Los administradores tienen la verificación en dos pasos obligatoria.
+   */
+  role: 'admin' | 'editor';
+  tfMethod?: ('totp' | 'email') | null;
+  tfSecret?: string | null;
+  tfPendingMethod?: ('totp' | 'email') | null;
+  tfPendingSecret?: string | null;
+  tfCodeHash?: string | null;
+  tfCodeExpiresAt?: string | null;
+  tfCodePurpose?: ('current' | 'setup') | null;
+  tfFailedAttempts?: number | null;
+  tfLastTotpStep?: number | null;
+  tfVerifiedSessions?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -396,6 +418,17 @@ export interface MediaSelect<T extends boolean = true> {
  */
 export interface UsersSelect<T extends boolean = true> {
   name?: T;
+  role?: T;
+  tfMethod?: T;
+  tfSecret?: T;
+  tfPendingMethod?: T;
+  tfPendingSecret?: T;
+  tfCodeHash?: T;
+  tfCodeExpiresAt?: T;
+  tfCodePurpose?: T;
+  tfFailedAttempts?: T;
+  tfLastTotpStep?: T;
+  tfVerifiedSessions?: T;
   updatedAt?: T;
   createdAt?: T;
   email?: T;
