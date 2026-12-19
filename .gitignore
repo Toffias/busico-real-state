@@ -7,3 +7,6 @@ media
 next-env.d.ts
 *.tsbuildinfo
 .DS_Store
+
+# Mails de desarrollo (sin SMTP)
+.outbox

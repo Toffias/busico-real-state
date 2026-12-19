@@ -1,5 +1,7 @@
 import type { CollectionConfig } from 'payload';
 
+import { fullyAuthenticated } from '../two-factor';
+
 /**
  * Propiedades. Hoy el sitio público lee la data mockeada de `src/data/properties.ts`,
  * que respeta esta misma forma: cuando se cargue contenido real, se cambia la fuente
@@ -13,7 +15,12 @@ export const Properties: CollectionConfig = {
     group: 'Contenido',
     defaultColumns: ['title', 'operation', 'type', 'neighborhood', 'price', 'featured'],
   },
-  access: { read: () => true },
+  access: {
+    read: () => true,
+    create: fullyAuthenticated,
+    update: fullyAuthenticated,
+    delete: fullyAuthenticated,
+  },
   fields: [
     { name: 'title', label: 'Título', type: 'text', required: true },
     {

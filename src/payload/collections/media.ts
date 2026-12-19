@@ -1,10 +1,17 @@
 import type { CollectionConfig } from 'payload';
 
+import { fullyAuthenticated } from '../two-factor';
+
 export const Media: CollectionConfig = {
   slug: 'media',
   labels: { singular: 'Imagen', plural: 'Imágenes' },
   admin: { group: 'Contenido' },
-  access: { read: () => true },
+  access: {
+    read: () => true,
+    create: fullyAuthenticated,
+    update: fullyAuthenticated,
+    delete: fullyAuthenticated,
+  },
   upload: {
     staticDir: 'media',
     mimeTypes: ['image/*'],
